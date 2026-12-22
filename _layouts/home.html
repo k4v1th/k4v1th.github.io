@@ -1,0 +1,143 @@
+---
+layout: default
+---
+{%- assign brand = site.brand | default: site.title -%}
+{%- assign brand_folder = brand | split: "." | first | upcase -%}
+{%- assign home = site.data.home -%}
+{%- assign pinned_posts = site.posts | where: "pin", true -%}
+
+{%- if paginator.page == 1 -%}
+<section class="window hero" aria-labelledby="hero-title">
+  <div class="window__bar">
+    <span class="window__title">
+      <span class="window__app-icon"><svg class="icon icon--app" aria-hidden="true"><use href="#i-app"></use></svg></span>
+      <span class="window__title-text">Welcome to {{ brand }} — a personal homepage</span>
+    </span>
+    {% include window-controls.html %}
+  </div>
+  <div class="hero__body">
+    <div class="hero__copy">
+      <p class="eyebrow"><span class="led" aria-hidden="true"></span> {{ home.eyebrow | default: "HELLO, WORLD" }}</p>
+      <h1 class="hero__title" id="hero-title">{{ home.greeting | default: site.title }}</h1>
+      <p class="hero__headline">{{ home.headline }}</p>
+      <p class="hero__lead">{{ home.intro | default: site.description }}</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="{{ home.primary_cta.url | default: '#latest' }}">
+          {% include icon.html name="book" %} {{ home.primary_cta.label | default: "Read the posts" }}
+        </a>
+        <a class="btn" href="{{ home.secondary_cta.url | default: '/about/' | relative_url }}">
+          {% include icon.html name="info" %} {{ home.secondary_cta.label | default: "More about me" }}
+        </a>
+      </div>
+    </div>
+
+    <figure class="portrait">
+      <div class="portrait__frame">
+        <img src="{{ site.avatar | relative_url }}" width="256" height="256" alt="Pixel-art portrait of {{ site.title | escape }}">
+      </div>
+      <figcaption class="portrait__caption">
+        <span>{{ home.portrait_caption | default: "portrait.bmp" }}</span>
+        <span>{{ home.portrait_meta | default: "256 colours" }}</span>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="hero__facts">
+    {%- for fact in home.facts -%}
+    <div class="fact">
+      <span class="fact__label">{{ fact.label }}</span>
+      <span class="fact__value">{{ fact.value }}</span>
+    </div>
+    {%- endfor -%}
+  </div>
+  <div class="dither-strip" aria-hidden="true"></div>
+</section>
+{%- endif -%}
+
+{%- if paginator.page == 1 and pinned_posts.size > 0 -%}
+<section class="window pinned-window" aria-labelledby="pinned-title">
+  <div class="window__bar">
+    <span class="window__title">
+      <span class="window__app-icon">{% include icon.html name="pin" %}</span>
+      <span class="window__title-text">Pinned — start here</span>
+    </span>
+    {% include window-controls.html %}
+  </div>
+  <div class="pinned-window__body">
+    <h2 class="visually-hidden" id="pinned-title">Pinned posts</h2>
+    {%- for post in pinned_posts limit: 2 -%}
+      {% include post-card.html post=post pinned=true %}
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}
+
+<section class="window feed" id="latest" aria-labelledby="latest-title">
+  <div class="window__bar">
+    <span class="window__title">
+      <span class="window__app-icon">{% include icon.html name="folder-open" %}</span>
+      <span class="window__title-text">C:\{{ brand_folder }}\POSTS — File Explorer</span>
+    </span>
+    {% include window-controls.html %}
+  </div>
+  <div class="feed__toolbar">
+    <div>
+      <h2 class="feed__heading" id="latest-title">Latest writing</h2>
+      <p class="feed__sub">Essays, notes, and tutorials. Newest first{% if paginator.page > 1 %} · page {{ paginator.page }}{% endif %}.</p>
+    </div>
+    <div class="feed__tools">
+      <a class="btn btn--sm" href="{{ '/feed.xml' | relative_url }}" title="Subscribe via RSS">
+        {% include icon.html name="rss" %} RSS
+      </a>
+      <a class="btn btn--sm" href="{{ '/archives/' | relative_url }}" title="Browse the full archive">
+        {% include icon.html name="archive" %} All posts
+      </a>
+    </div>
+  </div>
+
+  <div class="feed__list">
+    {%- assign shown = 0 -%}
+    {%- for post in paginator.posts -%}
+      {%- unless post.pin -%}
+        {%- include post-card.html post=post -%}
+        {%- assign shown = shown | plus: 1 -%}
+      {%- endunless -%}
+    {%- endfor -%}
+    {%- if shown == 0 -%}
+    <div class="feed__empty">
+      <p><strong>No more files in this folder.</strong></p>
+      <p>Try the archive or head back to the <a href="{{ '/' | relative_url }}">first page</a>.</p>
+    </div>
+    {%- endif -%}
+  </div>
+
+  {%- if paginator.total_pages > 1 -%}
+  <div class="feed__footer">
+    <div class="statusbar statusbar--inset">
+      <span>Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
+      <span class="statusbar__spacer" aria-hidden="true"></span>
+      <span>{{ site.posts.size }} post{% if site.posts.size != 1 %}s{% endif %} total</span>
+    </div>
+    <nav class="pager" aria-label="Post pages">
+      {%- if paginator.previous_page -%}
+      <a class="btn" href="{{ paginator.previous_page_path | relative_url }}">
+        {% include icon.html name="arrow-left" %} Newer
+      </a>
+      {%- else -%}
+      <span class="btn btn--disabled" aria-disabled="true">{% include icon.html name="arrow-left" %} Newer</span>
+      {%- endif -%}
+      <span class="pager__pages" aria-hidden="true">
+        {%- for count in (1..paginator.total_pages) -%}
+          {%- if count == paginator.page -%}<span class="pager__dot is-active"></span>{%- else -%}<span class="pager__dot"></span>{%- endif -%}
+        {%- endfor -%}
+      </span>
+      {%- if paginator.next_page -%}
+      <a class="btn" href="{{ paginator.next_page_path | relative_url }}">
+        Older {% include icon.html name="arrow-right" %}
+      </a>
+      {%- else -%}
+      <span class="btn btn--disabled" aria-disabled="true">Older {% include icon.html name="arrow-right" %}</span>
+      {%- endif -%}
+    </nav>
+  </div>
+  {%- endif -%}
+</section>

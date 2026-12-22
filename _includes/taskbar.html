@@ -1,0 +1,103 @@
+{%- assign brand = site.brand | default: site.title -%}
+{%- assign current_icon = page.icon | default: "home" -%}
+{%- if page.collection == "posts" -%}{%- assign current_icon = "file-text" -%}{%- endif -%}
+{%- assign window_title = page.title | default: "Home" -%}
+{%- if page.url == "/" -%}{%- assign window_title = "Home" -%}{%- endif -%}
+
+<header class="window mobile-bar">
+  <div class="window__bar">
+    <button class="mobile-bar__btn" type="button" data-sidebar-toggle aria-label="Open navigation" aria-controls="sidebar">
+      {% include icon.html name="menu" %}
+    </button>
+    <a class="window__title mobile-bar__brand" href="{{ '/' | relative_url }}">
+      <span class="window__app-icon"><svg class="icon icon--app" aria-hidden="true"><use href="#i-app"></use></svg></span>
+      <span class="window__title-text">{{ brand }}</span>
+    </a>
+    <span class="mobile-bar__actions">
+      {%- if site.search.enabled != false -%}
+      <button class="mobile-bar__btn" type="button" data-search-open aria-label="Search">
+        {% include icon.html name="search" %}
+      </button>
+      {%- endif -%}
+      <button class="mobile-bar__btn mobile-bar__theme" type="button" data-theme-toggle aria-label="Toggle dark mode">
+        {% include icon.html name="sun" class="icon-sun" %}
+        {% include icon.html name="moon" class="icon-moon" %}
+      </button>
+    </span>
+  </div>
+</header>
+
+<div class="start-menu window" id="start-menu" role="dialog" aria-label="Start menu" hidden>
+  <div class="window__bar">
+    <span class="window__title">
+      <span class="window__app-icon"><svg class="icon icon--app" aria-hidden="true"><use href="#i-app"></use></svg></span>
+      <span class="window__title-text">{{ brand }} — Start</span>
+    </span>
+    <span class="win-controls" aria-hidden="true">
+      <span class="win-btn"><span class="sprite sprite--close"></span></span>
+    </span>
+  </div>
+  <div class="start-menu__body">
+    <div class="start-menu__rail" aria-hidden="true"><span>{{ brand }} 95</span></div>
+    <div class="start-menu__items">
+      <a class="start-item" href="{{ '/' | relative_url }}">
+        <span class="start-item__icon">{% include icon.html name="home" %}</span>
+        <span><strong>Home</strong><small>Start page &amp; latest posts</small></span>
+      </a>
+      {%- for tab in site.tabs -%}
+      <a class="start-item" href="{{ tab.url | relative_url }}">
+        <span class="start-item__icon">{% include icon.html name=tab.icon %}</span>
+        <span><strong>{{ tab.title }}</strong>
+          {%- case tab.title -%}
+            {%- when "Archives" -%}<small>Everything, by year</small>
+            {%- when "Categories" -%}<small>Browse by topic</small>
+            {%- when "Tags" -%}<small>Browse by keyword</small>
+            {%- when "About" -%}<small>Who is behind the screen</small>
+            {%- else -%}<small>{{ tab.description | default: tab.title }}</small>
+          {%- endcase -%}
+        </span>
+      </a>
+      {%- endfor -%}
+      <hr class="start-menu__rule">
+      {%- if site.search.enabled != false -%}
+      <button class="start-item" type="button" data-search-open>
+        <span class="start-item__icon">{% include icon.html name="search" %}</span>
+        <span><strong>Find…</strong><small>Search every post</small></span>
+      </button>
+      {%- endif -%}
+      <a class="start-item" href="{{ '/feed.xml' | relative_url }}">
+        <span class="start-item__icon">{% include icon.html name="rss" %}</span>
+        <span><strong>RSS Feed</strong><small>Subscribe in your reader</small></span>
+      </a>
+      <button class="start-item" type="button" data-shutdown>
+        <span class="start-item__icon">{% include icon.html name="close" %}</span>
+        <span><strong>Shut Down…</strong><small>Restart or close the session</small></span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<footer class="taskbar" aria-label="Desktop taskbar">
+  <button class="btn start-btn" type="button" data-start-toggle aria-expanded="false" aria-controls="start-menu">
+    <span class="start-logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span>Start</span>
+  </button>
+  <span class="taskbar__sep" aria-hidden="true"></span>
+  <button class="taskbar__app taskbar__app--brand" type="button" data-sidebar-toggle aria-label="Open or minimize the {{ brand }} window">
+    <svg class="icon icon--app" aria-hidden="true"><use href="#i-app"></use></svg>
+    <span>{{ brand }}</span>
+  </button>
+  <a class="taskbar__app taskbar__app--current" href="{{ page.url | relative_url }}" aria-current="page" title="{{ window_title | escape }}">
+    {% include icon.html name=current_icon %}
+    <span>{{ window_title }}</span>
+  </a>
+  <span class="taskbar__spacer"></span>
+  <button class="taskbar__tray-btn" type="button" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark mode">
+    {% include icon.html name="sun" class="icon-sun" %}
+    {% include icon.html name="moon" class="icon-moon" %}
+  </button>
+  <div class="taskbar__clock" title="Local time">
+    <span class="led led--taskbar" aria-hidden="true"></span>
+    <time data-clock>--:--</time>
+  </div>
+</footer>

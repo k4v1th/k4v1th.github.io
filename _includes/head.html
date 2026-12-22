@@ -1,0 +1,51 @@
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0d6a6a">
+
+  {%- assign meta_title = site.title | append: " · " | append: site.tagline -%}
+  {%- if paginator and paginator.page > 1 -%}
+    {%- assign meta_title = "Page " | append: paginator.page | append: " · " | append: site.title -%}
+  {%- elsif page.url == "/" -%}
+    {%- assign meta_title = site.title | append: " · " | append: site.tagline -%}
+  {%- elsif page.type == "category" -%}
+    {%- assign meta_title = "Category: " | append: page.title | append: " | " | append: site.title -%}
+  {%- elsif page.type == "tag" -%}
+    {%- assign meta_title = "#" | append: page.title | append: " | " | append: site.title -%}
+  {%- elsif page.title -%}
+    {%- assign meta_title = page.title | append: " | " | append: site.title -%}
+  {%- endif -%}
+  {% seo title=false %}
+  <title>{{ meta_title }}</title>
+
+  <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+
+  <link rel="preload" href="{{ '/assets/fonts/pixelify-sans-400_700.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/ibm-plex-sans-400.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/ibm-plex-mono-400.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+
+  <script>
+    (function () {
+      try {
+        var pref = {{ site.theme_mode | default: "light" | jsonify }};
+        var saved = localStorage.getItem("retro-theme");
+        var dark = saved ? saved === "dark" : (pref === "dark" || (pref === "auto" && window.matchMedia("(prefers-color-scheme: dark)").matches));
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      } catch (e) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+
+  {%- if site.analytics.google.id and jekyll.environment == "production" %}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics.google.id }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("js", new Date());
+    gtag("config", {{ site.analytics.google.id | jsonify }});
+  </script>
+  {%- endif %}

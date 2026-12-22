@@ -1,0 +1,25 @@
+<script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+
+{%- if page.math and site.math.enabled %}
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [["$", "$"], ["\\(", "\\)"]],
+      displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+      processEscapes: true,
+      processEnvironments: true,
+      tags: "ams"
+    },
+    options: {
+      skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code", "option"],
+      ignoreHtmlClass: "no-mathjax"
+    },
+    svg: { fontCache: "global" }
+  };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+{%- endif %}
+
+{%- if page.mermaid and site.mermaid.enabled %}
+<script type="module" src="{{ '/assets/js/mermaid-init.js' | relative_url }}"></script>
+{%- endif %}

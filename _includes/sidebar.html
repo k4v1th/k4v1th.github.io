@@ -1,0 +1,85 @@
+{%- assign brand = site.brand | default: site.title -%}
+{%- assign home_active = false -%}
+{%- if page.url == "/" or page.url contains "/page" -%}{%- assign home_active = true -%}{%- endif -%}
+
+<aside class="window sidebar" id="sidebar" aria-label="Site navigation">
+  <div class="window__bar">
+    <a class="window__title" href="{{ '/' | relative_url }}">
+      <span class="window__app-icon"><svg class="icon icon--app" aria-hidden="true"><use href="#i-app"></use></svg></span>
+      <span class="window__title-text">{{ brand }}</span>
+    </a>
+    <span class="win-controls win-controls--live">
+      <a class="win-btn" href="{{ '/about/' | relative_url }}" aria-label="About this site" title="About this site">
+        <span class="sprite sprite--help"></span>
+      </a>
+      <button class="win-btn" type="button" data-sidebar-min aria-label="Minimize sidebar" title="Minimize sidebar">
+        <span class="sprite sprite--min"></span>
+      </button>
+      <button class="win-btn" type="button" data-fullscreen aria-label="Toggle full screen" title="Toggle full screen">
+        <span class="sprite sprite--max"></span>
+      </button>
+      <button class="win-btn" type="button" data-shutdown aria-label="Shut down" title="Shut down">
+        <span class="sprite sprite--close"></span>
+      </button>
+    </span>
+  </div>
+
+  <div class="sidebar__scroll">
+    <div class="profile">
+      <a class="avatar" href="{{ '/about/' | relative_url }}" aria-label="About {{ site.title | escape }}">
+        <img src="{{ site.avatar | relative_url }}" width="128" height="128" alt="Pixel-art portrait of {{ site.title | escape }}">
+      </a>
+      <h1 class="profile__name"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>
+      <p class="profile__tagline">{{ site.tagline }}</p>
+      <p class="profile__status"><span class="led" aria-hidden="true"></span> Online · replies eventually</p>
+    </div>
+
+    <nav class="nav" aria-label="Primary">
+      <a class="nav-item{% if home_active %} is-active{% endif %}" href="{{ '/' | relative_url }}"{% if home_active %} aria-current="page"{% endif %}>
+        <span class="nav-item__icon">{% include icon.html name="home" %}</span>
+        <span class="nav-item__label">Home</span>
+      </a>
+      {%- for tab in site.tabs -%}
+        {%- assign tab_active = false -%}
+        {%- if page.url == tab.url or page.url contains tab.url -%}{%- assign tab_active = true -%}{%- endif -%}
+        <a class="nav-item{% if tab_active %} is-active{% endif %}" href="{{ tab.url | relative_url }}"{% if tab_active %} aria-current="page"{% endif %}>
+          <span class="nav-item__icon">{% include icon.html name=tab.icon %}</span>
+          <span class="nav-item__label">{{ tab.title }}</span>
+        </a>
+      {%- endfor -%}
+      {%- if site.search.enabled != false -%}
+      <button class="nav-item nav-item--button" type="button" data-search-open>
+        <span class="nav-item__icon">{% include icon.html name="search" %}</span>
+        <span class="nav-item__label">Search</span>
+        <kbd class="nav-item__kbd">Ctrl K</kbd>
+      </button>
+      {%- endif -%}
+    </nav>
+
+    <div class="sidebar__social" aria-label="Elsewhere">
+      {%- for item in site.data.contact -%}
+        {%- assign social_url = item.url -%}
+        {%- if social_url contains "://" or social_url contains "mailto:" -%}
+          {%- assign external = true -%}
+        {%- else -%}
+          {%- assign social_url = social_url | relative_url -%}
+          {%- assign external = false -%}
+        {%- endif -%}
+        <a class="btn btn--icon" href="{{ social_url }}" aria-label="{{ item.type | capitalize }}" title="{{ item.type | capitalize }}"{% if external %} target="_blank" rel="me noopener noreferrer"{% endif %}>
+          {% include icon.html name=item.icon %}
+        </a>
+      {%- endfor -%}
+    </div>
+
+    <div class="sidebar__foot">
+      <button class="theme-toggle" type="button" role="switch" aria-checked="false" data-theme-toggle>
+        <span class="retro-check" aria-hidden="true"></span>
+        <span class="theme-toggle__label">Dark mode</span>
+        <span class="theme-toggle__hint" aria-hidden="true">lights on</span>
+      </button>
+      <p class="sidebar__copyright">© {{ 'now' | date: "%Y" }} {{ site.social.name | default: site.title }}</p>
+    </div>
+  </div>
+</aside>
+
+<div class="sidebar-overlay" data-sidebar-close hidden></div>

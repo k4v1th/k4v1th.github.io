@@ -1,0 +1,38 @@
+---
+layout: default
+---
+{%- assign brand = site.brand | default: site.title -%}
+{%- assign brand_folder = brand | split: "." | first | upcase -%}
+{%- assign slug = page.slug | default: page.title | slugify -%}
+{%- assign page_icon = page.icon | default: "file-text" -%}
+
+<nav class="post-crumbs" aria-label="Breadcrumb">
+  <a class="crumb-back" href="{{ '/' | relative_url }}">
+    {% include icon.html name="arrow-left" %} cd ..
+  </a>
+  <span class="crumb-path">C:\{{ brand_folder }}\{{ slug | upcase }}.TXT</span>
+</nav>
+
+<article class="window page-window">
+  <div class="window__bar">
+    <span class="window__title">
+      <span class="window__app-icon">{% include icon.html name=page_icon %}</span>
+      <span class="window__title-text">{{ page.title }} — WordPad</span>
+    </span>
+    {% include window-controls.html %}
+  </div>
+  <div class="post-window__body">
+    <div class="paper page-paper">
+      <header class="page-header">
+        <p class="eyebrow"><span class="led" aria-hidden="true"></span> {{ page.title | upcase }}</p>
+        <h1 class="page-title">{{ page.title }}</h1>
+        {%- if page.description -%}
+        <p class="post-lead">{{ page.description }}</p>
+        {%- endif -%}
+      </header>
+      <div class="prose">
+        {{ content }}
+      </div>
+    </div>
+  </div>
+</article>

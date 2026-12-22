@@ -1,0 +1,25 @@
+# Content for the home page hero. Edit freely — no HTML required.
+eyebrow: HELLO, WORLD
+greeting: "Hi, I'm k4v1th."
+headline: Civil engineering, a bit of maths, and Pokemon VGC.
+intro: >-
+  I am studying MEng Civil Engineering. This is where I write up projects,
+  notes and team logs.
+
+primary_cta:
+  label: Read the posts
+  url: "#latest"
+secondary_cta:
+  label: More about me
+  url: /about/
+
+facts:
+  - label: Studying
+    value: MEng Civil Engineering
+  - label: Project
+    value: Search algorithms for pile installation
+  - label: Playing
+    value: Pokemon VGC
+
+portrait_caption: k4v1th.bmp
+portrait_meta: 256 colours · 32 px

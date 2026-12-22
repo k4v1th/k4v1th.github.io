@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}" data-theme="light">
+<head>
+  {% include head.html %}
+</head>
+<body id="top" class="layout-{{ page.layout | default: 'page' }}">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  {% include icon-sprite.html %}
+  {% include sidebar.html %}
+  {% include taskbar.html %}
+  {% include desktop-icons.html %}
+
+  <div class="main-wrap">
+    <main id="main-content" class="site-main" tabindex="-1">
+      <div class="main-inner">
+        {{ content }}
+        {% include footer.html %}
+      </div>
+    </main>
+  </div>
+
+  {% include dialogs.html %}
+  {% include scripts.html %}
+</body>
+</html>

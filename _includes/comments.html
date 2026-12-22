@@ -1,0 +1,58 @@
+{%- case site.comments.provider -%}
+{%- when "giscus" -%}
+<div class="giscus" data-giscus></div>
+<script>
+  (function () {
+    var host = document.querySelector("[data-giscus]");
+    if (!host) return;
+    var s = document.createElement("script");
+    s.src = "https://giscus.app/client.js";
+    s.async = true;
+    s.crossOrigin = "anonymous";
+    var attrs = {
+      "data-repo": {{ site.comments.giscus.repo | jsonify }},
+      "data-repo-id": {{ site.comments.giscus.repo_id | jsonify }},
+      "data-category": {{ site.comments.giscus.category | jsonify }},
+      "data-category-id": {{ site.comments.giscus.category_id | jsonify }},
+      "data-mapping": {{ site.comments.giscus.mapping | default: "pathname" | jsonify }},
+      "data-strict": {{ site.comments.giscus.strict | default: "0" | jsonify }},
+      "data-reactions-enabled": {{ site.comments.giscus.reactions_enabled | default: "1" | jsonify }},
+      "data-emit-metadata": "0",
+      "data-input-position": {{ site.comments.giscus.input_position | default: "bottom" | jsonify }},
+      "data-theme": document.documentElement.dataset.theme === "dark" ? "dark" : "light",
+      "data-lang": {{ site.comments.giscus.lang | default: site.lang | default: "en" | jsonify }},
+      "data-loading": "lazy"
+    };
+    for (var key in attrs) {
+      if (attrs[key] !== null && attrs[key] !== "") s.setAttribute(key, attrs[key]);
+    }
+    host.appendChild(s);
+  })();
+</script>
+{%- when "utterances" -%}
+<div class="utterances-host">
+  <script src="https://utteranc.es/client.js"
+    repo="{{ site.comments.utterances.repo }}"
+    issue-term="{{ site.comments.utterances.issue_term | default: 'pathname' }}"
+    label="comment"
+    theme="github-light"
+    crossorigin="anonymous"
+    async>
+  </script>
+</div>
+{%- when "disqus" -%}
+<div id="disqus_thread"></div>
+<script>
+  var disqus_config = function () {
+    this.page.url = {{ page.url | absolute_url | jsonify }};
+    this.page.identifier = {{ page.url | jsonify }};
+  };
+  (function () {
+    var d = document, s = d.createElement("script");
+    s.src = "https://{{ site.comments.disqus.shortname }}.disqus.com/embed.js";
+    s.setAttribute("data-timestamp", +new Date());
+    (d.head || d.body).appendChild(s);
+  })();
+</script>
+<noscript>Please enable JavaScript to view the comments.</noscript>
+{%- endcase -%}

@@ -1,0 +1,177 @@
+---
+layout: default
+---
+{%- assign brand = site.brand | default: site.title -%}
+{%- assign brand_folder = brand | split: "." | first | upcase -%}
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 200.0 | ceil -%}
+{%- if minutes < 1 -%}{%- assign minutes = 1 -%}{%- endif -%}
+{%- assign slug = page.slug | default: page.title | slugify -%}
+{%- assign share_title = page.title | url_encode -%}
+{%- assign share_url = page.url | absolute_url | url_encode -%}
+{%- assign show_toc = false -%}
+{%- if page.toc and site.toc != false -%}{%- assign show_toc = true -%}{%- endif -%}
+
+<nav class="post-crumbs" aria-label="Breadcrumb">
+  <a class="crumb-back" href="{{ '/' | relative_url }}#latest">
+    {% include icon.html name="arrow-left" %} cd ..
+  </a>
+  <span class="crumb-path">C:\{{ brand_folder }}\Posts\{{ slug }}.md</span>
+</nav>
+
+<div class="post-grid{% unless show_toc %} post-grid--no-toc{% endunless %}">
+  <div class="post-main">
+    <article class="window post-window">
+      <div class="window__bar">
+        <span class="window__title">
+          <span class="window__app-icon">{% include icon.html name="file-text" %}</span>
+          <span class="window__title-text">C:\{{ brand_folder }}\POSTS\{{ slug }}.md — WordPad</span>
+        </span>
+        {% include window-controls.html %}
+      </div>
+
+      <div class="reading-progress" aria-hidden="true"><span data-reading-bar></span></div>
+
+      <div class="post-window__body">
+        <div class="paper post-paper">
+          <header class="post-header">
+            <div class="post-meta">
+              <span class="post-meta__item">
+                {% include icon.html name="calendar" %}
+                <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+              </span>
+              <span class="post-meta__item">
+                {% include icon.html name="clock" %} {{ minutes }} min read
+              </span>
+              {%- for cat in page.categories -%}
+              {%- assign cat_slug = cat | slugify -%}
+              <a class="post-meta__cat" href="{{ '/categories/' | append: cat_slug | append: '/' | relative_url }}">{{ cat }}</a>
+              {%- endfor -%}
+            </div>
+            <h1 class="post-title">{{ page.title }}</h1>
+            {%- if page.description -%}
+            <p class="post-lead">{{ page.description }}</p>
+            {%- endif -%}
+          </header>
+
+          <div class="prose" id="post-content" data-post-content>
+            {{ content }}
+          </div>
+
+          <footer class="post-footer">
+            {%- if page.tags.size > 0 -%}
+            <div class="post-tags" aria-label="Tags">
+              <span class="post-tags__label">Filed under</span>
+              {%- for tag in page.tags -%}
+              {%- assign tag_slug = tag | slugify -%}
+              <a class="tag-link" href="{{ '/tags/' | append: tag_slug | append: '/' | relative_url }}">#{{ tag }}</a>
+              {%- endfor -%}
+            </div>
+            {%- endif -%}
+
+            <div class="post-share">
+              <span class="post-share__label">Share</span>
+              <button class="btn btn--sm" type="button" data-copy-link data-url="{{ page.url | absolute_url }}">
+                {% include icon.html name="copy" %} <span data-copy-label>Copy link</span>
+              </button>
+              <a class="btn btn--sm" href="mailto:?subject={{ share_title }}&amp;body={{ share_url }}">
+                {% include icon.html name="mail" %} Email
+              </a>
+              <a class="btn btn--sm" href="https://x.com/intent/tweet?text={{ share_title }}&amp;url={{ share_url }}" target="_blank" rel="noopener noreferrer">
+                {% include icon.html name="x" %} Post
+              </a>
+            </div>
+
+            {%- if site.actions.edit_post.enabled -%}
+              {%- if site.actions.edit_post.static_url -%}
+                {%- assign edit_url = site.actions.edit_post.url -%}
+              {%- else -%}
+                {%- assign edit_url = site.actions.edit_post.url | append: "/" | append: page.path -%}
+              {%- endif -%}
+            <p class="post-edit">
+              <a href="{{ edit_url }}" target="_blank" rel="noopener noreferrer">
+                {% include icon.html name="external" %} Edit this post on GitHub
+              </a>
+            </p>
+            {%- endif -%}
+          </footer>
+        </div>
+      </div>
+    </article>
+
+    {%- if show_toc %}
+    <details class="window toc-mobile">
+      <summary class="toc-mobile__summary">
+        <span class="toc-mobile__title">{% include icon.html name="book" %} Contents</span>
+        <span class="toc-mobile__hint">tap to expand</span>
+      </summary>
+      <div class="toc-window__body">
+        <nav class="toc" data-toc aria-label="Table of contents"></nav>
+      </div>
+    </details>
+    {%- endif %}
+
+    <nav class="post-nav" aria-label="Adjacent posts">
+      {%- if page.previous -%}
+      <a class="post-nav__item post-nav__item--prev" href="{{ page.previous.url | relative_url }}">
+        <span class="post-nav__dir">{% include icon.html name="arrow-left" %} Previous post</span>
+        <span class="post-nav__title">{{ page.previous.title }}</span>
+      </a>
+      {%- else -%}
+      <span class="post-nav__item post-nav__item--empty" aria-hidden="true"></span>
+      {%- endif -%}
+      {%- if page.next -%}
+      <a class="post-nav__item post-nav__item--next" href="{{ page.next.url | relative_url }}">
+        <span class="post-nav__dir">Next post {% include icon.html name="arrow-right" %}</span>
+        <span class="post-nav__title">{{ page.next.title }}</span>
+      </a>
+      {%- else -%}
+      <span class="post-nav__item post-nav__item--empty" aria-hidden="true"></span>
+      {%- endif -%}
+    </nav>
+
+    {%- if site.comments.provider and page.comments != false %}
+    <section class="window comments-window" id="comments" aria-labelledby="comments-title">
+      <div class="window__bar">
+        <span class="window__title">
+          <span class="window__app-icon">{% include icon.html name="mail" %}</span>
+          <span class="window__title-text" id="comments-title">Comments — {{ site.comments.provider }}</span>
+        </span>
+        {% include window-controls.html %}
+      </div>
+      <div class="comments-window__body">
+        {% include comments.html %}
+      </div>
+    </section>
+    {%- endif %}
+  </div>
+
+  {%- if show_toc %}
+  <aside class="post-aside" aria-label="Table of contents">
+    <div class="window toc-window">
+      <div class="window__bar">
+        <span class="window__title">
+          <span class="window__app-icon">{% include icon.html name="book" %}</span>
+          <span class="window__title-text">Contents</span>
+        </span>
+        <span class="win-controls" aria-hidden="true">
+          <span class="win-btn"><span class="sprite sprite--min"></span></span>
+        </span>
+      </div>
+      <div class="toc-window__body">
+        <div class="toc-progress">
+          <div class="toc-progress__meta">
+            <span>Reading progress</span>
+            <span data-reading-percent>0%</span>
+          </div>
+          <div class="progress-track" role="presentation"><span data-reading-bar-mini></span></div>
+        </div>
+        <nav class="toc" data-toc aria-label="Table of contents"></nav>
+        <button class="btn btn--sm toc-top" type="button" data-back-to-top>
+          {% include icon.html name="arrow-up" %} Back to top
+        </button>
+      </div>
+    </div>
+  </aside>
+  {%- endif %}
+</div>

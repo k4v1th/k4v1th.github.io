@@ -1,0 +1,51 @@
+---
+layout: default
+---
+{%- assign brand = site.brand | default: site.title -%}
+{%- assign brand_folder = brand | split: "." | first | upcase -%}
+{%- assign tags = site.tags | sort -%}
+
+<nav class="post-crumbs" aria-label="Breadcrumb">
+  <a class="crumb-back" href="{{ '/' | relative_url }}">
+    {% include icon.html name="arrow-left" %} cd ..
+  </a>
+  <span class="crumb-path">C:\{{ brand_folder }}\TAGS</span>
+</nav>
+
+<section class="window listing-window">
+  <div class="window__bar">
+    <span class="window__title">
+      <span class="window__app-icon">{% include icon.html name="tag" %}</span>
+      <span class="window__title-text">C:\{{ brand_folder }}\TAGS — Index</span>
+    </span>
+    {% include window-controls.html %}
+  </div>
+  <div class="window__body listing-body">
+    <header class="listing-head">
+      <div>
+        <p class="eyebrow"><span class="led" aria-hidden="true"></span> KEYWORDS &amp; MARGINALIA</p>
+        <h1 class="listing-title">{{ page.title | default: "Tags" }}</h1>
+        <p class="listing-desc">{{ tags.size }} tag{% if tags.size != 1 %}s{% endif %} across {{ site.posts.size }} post{% if site.posts.size != 1 %}s{% endif %}. Bigger tags appear more often.</p>
+      </div>
+      <img class="listing-head__art" src="{{ '/assets/img/desktop-file.svg' | relative_url }}" width="64" height="64" alt="">
+    </header>
+
+    <div class="tag-cloud">
+      {%- for pair in tags -%}
+        {%- assign tag_name = pair[0] -%}
+        {%- assign tag_slug = tag_name | slugify -%}
+        {%- assign tag_posts = pair[1] -%}
+        {%- assign count = tag_posts | size -%}
+        {%- if count >= 3 -%}{%- assign size_class = "tag-chip--lg" -%}{%- elsif count == 2 -%}{%- assign size_class = "tag-chip--md" -%}{%- else -%}{%- assign size_class = "tag-chip--sm" -%}{%- endif -%}
+      <a class="tag-chip {{ size_class }}" href="{{ '/tags/' | append: tag_slug | append: '/' | relative_url }}">
+        <span class="tag-chip__hash" aria-hidden="true">#</span>{{ tag_name }}<sup class="tag-chip__count">{{ count }}</sup>
+      </a>
+      {%- endfor -%}
+    </div>
+
+    <div class="listing-note">
+      <span class="listing-note__icon">{% include icon.html name="search" %}</span>
+      <p>Tags are handy, but full-text search is faster. <button class="link-button" type="button" data-search-open>Open Find: All Files</button> and search every word.</p>
+    </div>
+  </div>
+</section>

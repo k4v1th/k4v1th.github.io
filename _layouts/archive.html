@@ -1,0 +1,34 @@
+---
+layout: default
+---
+{%- assign brand = site.brand | default: site.title -%}
+{%- assign brand_folder = brand | split: "." | first | upcase -%}
+
+<nav class="post-crumbs" aria-label="Breadcrumb">
+  <a class="crumb-back" href="{{ '/' | relative_url }}">
+    {% include icon.html name="arrow-left" %} cd ..
+  </a>
+  <span class="crumb-path">C:\{{ brand_folder }}\ARCHIVES</span>
+</nav>
+
+<section class="window listing-window">
+  <div class="window__bar">
+    <span class="window__title">
+      <span class="window__app-icon">{% include icon.html name="archive" %}</span>
+      <span class="window__title-text">C:\{{ brand_folder }}\ARCHIVES — Every post</span>
+    </span>
+    {% include window-controls.html %}
+  </div>
+  <div class="window__body listing-body">
+    <header class="listing-head">
+      <div>
+        <p class="eyebrow"><span class="led" aria-hidden="true"></span> THE WHOLE FILING CABINET</p>
+        <h1 class="listing-title">{{ page.title | default: "Archives" }}</h1>
+        <p class="listing-desc">{{ site.posts.size }} post{% if site.posts.size != 1 %}s{% endif %}, newest first. Looking for something specific? <button class="link-button" type="button" data-search-open>Search the archive</button>.</p>
+      </div>
+      <img class="listing-head__art" src="{{ '/assets/img/desktop-folder.svg' | relative_url }}" width="64" height="64" alt="">
+    </header>
+
+    {% include archive-list.html posts=site.posts %}
+  </div>
+</section>

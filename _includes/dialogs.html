@@ -1,0 +1,59 @@
+<dialog class="window search-dialog" id="search-dialog" aria-labelledby="search-title" data-search-url="{{ '/search.json' | relative_url }}" data-total="{{ site.posts.size }}">
+  <div class="window__bar">
+    <span class="window__title" id="search-title">
+      <span class="window__app-icon">{% include icon.html name="search" %}</span>
+      <span class="window__title-text">Find: All Files</span>
+    </span>
+    <button class="win-btn" type="button" data-search-close aria-label="Close search" title="Close">
+      <span class="sprite sprite--close"></span>
+    </button>
+  </div>
+  <div class="search-dialog__body">
+    <form class="search-form" role="search" data-search-form>
+      <label for="search-input">Named:</label>
+      <div class="search-field">
+        <span class="search-field__icon">{% include icon.html name="search" %}</span>
+        <input id="search-input" type="search" name="q" placeholder="Try “mermaid”, “mathjax”, “design”…" autocomplete="off" autocapitalize="off" spellcheck="false" data-search-input>
+        <kbd>Esc</kbd>
+      </div>
+    </form>
+    <div class="search-hints">
+      <span>Look in: <strong>All posts</strong></span>
+      <span>Search titles, tags, categories, and full text.</span>
+    </div>
+    <div class="paper search-results" data-search-results aria-live="polite">
+      <div class="search-empty">
+        {% include icon.html name="file-text" class="search-empty__icon" %}
+        <p class="search-empty__title">Start typing to search</p>
+        <p class="search-empty__text">Every post is indexed locally — no account, no tracking, no server.</p>
+      </div>
+    </div>
+    <div class="statusbar">
+      <span data-search-status>Type to search {{ site.posts.size }} posts</span>
+      <span class="statusbar__grip" aria-hidden="true"></span>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="window shutdown-dialog" id="shutdown-dialog" aria-labelledby="shutdown-title">
+  <div class="window__bar">
+    <span class="window__title" id="shutdown-title">
+      <span class="window__app-icon"><svg class="icon icon--app" aria-hidden="true"><use href="#i-app"></use></svg></span>
+      <span class="window__title-text">Shut Down Windows</span>
+    </span>
+    <button class="win-btn" type="button" data-shutdown-cancel aria-label="Close dialog" title="Close">
+      <span class="sprite sprite--close"></span>
+    </button>
+  </div>
+  <div class="shutdown-dialog__body">
+    <img class="shutdown-dialog__art" src="{{ '/assets/img/desktop-computer.svg' | relative_url }}" width="64" height="64" alt="">
+    <div>
+      <p class="shutdown-dialog__lead">Are you sure you want to shut down <strong>{{ site.brand | default: site.title }}</strong>?</p>
+      <p class="shutdown-dialog__note">Nothing is saved in this browser tab — restarting simply reloads the page.</p>
+    </div>
+  </div>
+  <div class="shutdown-dialog__actions">
+    <button class="btn btn--primary" type="button" data-shutdown-restart>Restart</button>
+    <button class="btn" type="button" data-shutdown-cancel>Cancel</button>
+  </div>
+</dialog>

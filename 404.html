@@ -1,0 +1,32 @@
+---
+layout: default
+title: "404 — File not found"
+permalink: /404.html
+sitemap: false
+---
+
+<div class="error-page">
+  <div class="window error-window">
+    <div class="window__bar">
+      <span class="window__title">
+        <span class="window__app-icon">{% include icon.html name="alert" %}</span>
+        <span class="window__title-text">C:\K4V1TH\404 — File Not Found</span>
+      </span>
+      {% include window-controls.html %}
+    </div>
+    <div class="error-window__body">
+      <img class="error-window__art" src="{{ '/assets/img/desktop-computer.svg' | relative_url }}" width="96" height="96" alt="">
+      <div class="error-window__copy">
+        <p class="eyebrow"><span class="led led--red" aria-hidden="true"></span> SYSTEM ERROR</p>
+        <p class="error-code" aria-hidden="true">404</p>
+        <h1 class="error-title">This file has been moved, deleted, or never existed.</h1>
+        <p class="error-text">The page you asked for isn’t in this folder. Check the address, search the site, or head back to the desktop.</p>
+        <div class="error-actions">
+          <a class="btn btn--primary" href="{{ '/' | relative_url }}">{% include icon.html name="home" %} Back to home</a>
+          <button class="btn" type="button" data-search-open>{% include icon.html name="search" %} Search posts</button>
+          <a class="btn" href="{{ '/archives/' | relative_url }}">{% include icon.html name="archive" %} Archives</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

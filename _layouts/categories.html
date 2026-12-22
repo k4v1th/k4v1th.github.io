@@ -1,0 +1,53 @@
+---
+layout: default
+---
+{%- assign brand = site.brand | default: site.title -%}
+{%- assign brand_folder = brand | split: "." | first | upcase -%}
+{%- assign categories = site.categories | sort -%}
+
+<nav class="post-crumbs" aria-label="Breadcrumb">
+  <a class="crumb-back" href="{{ '/' | relative_url }}">
+    {% include icon.html name="arrow-left" %} cd ..
+  </a>
+  <span class="crumb-path">C:\{{ brand_folder }}\CATEGORIES</span>
+</nav>
+
+<section class="window listing-window">
+  <div class="window__bar">
+    <span class="window__title">
+      <span class="window__app-icon">{% include icon.html name="folder" %}</span>
+      <span class="window__title-text">C:\{{ brand_folder }}\CATEGORIES — Folders</span>
+    </span>
+    {% include window-controls.html %}
+  </div>
+  <div class="window__body listing-body">
+    <header class="listing-head">
+      <div>
+        <p class="eyebrow"><span class="led" aria-hidden="true"></span> BROWSE BY TOPIC</p>
+        <h1 class="listing-title">{{ page.title | default: "Categories" }}</h1>
+        <p class="listing-desc">{{ categories.size }} folder{% if categories.size != 1 %}s{% endif %}, {{ site.posts.size }} post{% if site.posts.size != 1 %}s{% endif %} in total. Pick a drawer and pull.</p>
+      </div>
+      <img class="listing-head__art" src="{{ '/assets/img/desktop-folder.svg' | relative_url }}" width="64" height="64" alt="">
+    </header>
+
+    <div class="category-grid">
+      {%- for pair in categories -%}
+        {%- assign cat_name = pair[0] -%}
+        {%- assign cat_slug = cat_name | slugify -%}
+        {%- assign cat_posts = pair[1] | sort: "date" | reverse -%}
+        {%- assign cat_latest = cat_posts.first -%}
+      <a class="category-card" href="{{ '/categories/' | append: cat_slug | append: '/' | relative_url }}">
+        <span class="category-card__icon" aria-hidden="true">
+          <img src="{{ '/assets/img/desktop-folder.svg' | relative_url }}" width="40" height="40" alt="">
+        </span>
+        <span class="category-card__body">
+          <span class="category-card__name">{{ cat_name }}</span>
+          <span class="category-card__count">{{ cat_posts | size }} post{% if cat_posts.size != 1 %}s{% endif %}</span>
+          <span class="category-card__latest">Latest: {{ cat_latest.title }}</span>
+        </span>
+        <span class="category-card__arrow" aria-hidden="true">→</span>
+      </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>

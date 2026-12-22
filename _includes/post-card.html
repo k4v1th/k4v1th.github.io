@@ -1,0 +1,44 @@
+{%- assign p = include.post -%}
+{%- assign words = p.content | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 200.0 | ceil -%}
+{%- if minutes < 1 -%}{%- assign minutes = 1 -%}{%- endif -%}
+<article class="post-card{% if include.pinned %} post-card--pinned{% endif %}">
+  <a class="post-card__date" href="{{ p.url | relative_url }}" aria-hidden="true" tabindex="-1">
+    <span class="post-card__month">{{ p.date | date: "%b" }}</span>
+    <span class="post-card__day">{{ p.date | date: "%d" }}</span>
+    <span class="post-card__year">{{ p.date | date: "%Y" }}</span>
+  </a>
+  <div class="post-card__body">
+    <div class="post-card__kicker">
+      {%- if p.pin -%}
+      <span class="badge badge--pin">{% include icon.html name="pin" %} Pinned</span>
+      {%- endif -%}
+      {%- for cat in p.categories limit: 1 -%}
+      {%- assign cat_slug = cat | slugify -%}
+      <a class="post-card__cat" href="{{ '/categories/' | append: cat_slug | append: '/' | relative_url }}">{{ cat }}</a>
+      {%- endfor -%}
+      <span class="post-card__read">{% include icon.html name="clock" %} {{ minutes }} min read</span>
+    </div>
+    <h2 class="post-card__title">
+      <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+    </h2>
+    <p class="post-card__desc">
+      {%- if p.description -%}
+        {{ p.description }}
+      {%- else -%}
+        {{ p.excerpt | strip_html | normalize_whitespace | truncate: 170 }}
+      {%- endif -%}
+    </p>
+    <div class="post-card__foot">
+      <div class="post-card__tags">
+        {%- for tag in p.tags -%}
+        {%- assign tag_slug = tag | slugify -%}
+        <a class="tag-link" href="{{ '/tags/' | append: tag_slug | append: '/' | relative_url }}">#{{ tag }}</a>
+        {%- endfor -%}
+      </div>
+      <a class="post-card__more" href="{{ p.url | relative_url }}" aria-label="Read {{ p.title | escape }}">
+        Read <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</article>

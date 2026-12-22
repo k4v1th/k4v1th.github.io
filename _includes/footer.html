@@ -1,0 +1,11 @@
+<footer class="site-footer">
+  <div class="dither-strip" aria-hidden="true"></div>
+  <div class="statusbar">
+    <span>© {{ 'now' | date: "%Y" }} {{ site.social.name | default: site.title }}</span>
+    <span class="statusbar__spacer" aria-hidden="true"></span>
+    <span class="statusbar__hide-sm">Built with Jekyll</span>
+    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    <a href="{{ '/sitemap.xml' | relative_url }}">Sitemap</a>
+    <a href="#top" data-back-to-top>Back to top ↑</a>
+  </div>
+</footer>

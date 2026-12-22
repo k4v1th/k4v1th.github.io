@@ -1,0 +1,174 @@
+# =============================================================================
+#  RetroOS — a text-focused Jekyll theme built on the RetroWindowsGUI assets
+#  Configuration follows the same conventions as the Chirpy theme.
+# =============================================================================
+
+# Site identity -----------------------------------------------------------------
+title: k4v1th
+brand: K4V1TH.OS          # short name used in title bars and the Start menu
+tagline: MEng Civil Engineering
+description: >-
+  Notes by k4v1th on civil engineering, soil mechanics, maths and Pokemon VGC.
+
+# Fill in the protocol and hostname of your site (no trailing slash).
+# For a user site the repository must be named <username>.github.io.
+url: "https://k4v1th.github.io"
+baseurl: ""
+
+lang: en
+timezone: Europe/London
+
+# Appearance --------------------------------------------------------------------
+# light | dark | auto  (auto follows the visitor's operating system)
+theme_mode: light
+
+# The avatar shown in the sidebar. Local path or full URL.
+avatar: /assets/img/avatar.png
+
+# Default social preview image (1200 x 630). Override per page with `image:`.
+social_preview_image: /assets/img/og-card.png
+
+# Reading experience --------------------------------------------------------------
+toc: true                # global switch for the table of contents on posts
+paginate: 4              # posts per page on the home feed
+paginate_path: "/page:num/"
+
+# MathJax & Mermaid ---------------------------------------------------------------
+# Master switches. Individual posts opt in with `math: true` / `mermaid: true`
+# in their front matter, exactly like Chirpy.
+math:
+  enabled: true
+mermaid:
+  enabled: true
+
+# Search --------------------------------------------------------------------------
+search:
+  enabled: true
+
+# Author / SEO (consumed by jekyll-seo-tag) ---------------------------------------
+github:
+  username: k4v1th
+twitter:
+  username:
+
+social:
+  name: k4v1th
+  email:
+  links:
+    - https://github.com/k4v1th
+
+webmaster_verifications:
+  google:
+  bing:
+  alexa:
+  yandex:
+  baidu:
+  facebook:
+
+# Analytics -----------------------------------------------------------------------
+analytics:
+  google:
+    id:                  # G-XXXXXXXXXX — leave empty to disable
+
+# Edit this post ------------------------------------------------------------------
+actions:
+  edit_post:
+    enabled: false
+    # Repository base URL, e.g. https://github.com/<user>/<repo>/edit/main
+    url: "https://github.com/k4v1th/k4v1th.github.io/edit/main"
+    # false: append the post's source path (e.g. _posts/2026-11-18-hello-world.md)
+    # true:  use `url` as-is for every post
+    static_url: false
+
+# Comments ------------------------------------------------------------------------
+# provider: disqus | utterances | giscus   (leave empty to disable)
+comments:
+  provider:
+  disqus:
+    shortname:
+  utterances:
+    repo:                # <gh-username>/<repo>
+    issue_term: pathname
+  giscus:
+    repo:                # <gh-username>/<repo>
+    repo_id:
+    category:
+    category_id:
+    mapping: pathname
+    strict: "0"
+    input_position: bottom
+    lang: en
+    reactions_enabled: "1"
+
+# Build ---------------------------------------------------------------------------
+plugins:
+  - jekyll-paginate
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+  - jekyll-archives
+
+collections:
+  tabs:
+    output: true
+    sort_by: order
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      comments: true
+      toc: true
+      math: false
+      mermaid: false
+      image: /assets/img/og-card.png
+      permalink: /posts/:title/
+  - scope:
+      path: ""
+      type: tabs
+    values:
+      layout: page
+      permalink: /:title/
+      image: /assets/img/og-card.png
+  - scope:
+      path: ""
+      type: pages
+    values:
+      image: /assets/img/og-card.png
+
+# Pretty category / tag archives, same URL scheme as Chirpy.
+jekyll-archives:
+  enabled: [categories, tags]
+  layouts:
+    category: category
+    tag: tag
+  permalinks:
+    category: /categories/:name/
+    tag: /tags/:name/
+
+kramdown:
+  footnote_backlink: "&#8617;&#xfe0e;"
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: highlight
+    span:
+      line_numbers: false
+    block:
+      line_numbers: false
+      start_line: 1
+
+sass:
+  style: compressed
+
+exclude:
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .github
+  - .gitignore
+  - "*.gem"
+  - "*.gemspec"
